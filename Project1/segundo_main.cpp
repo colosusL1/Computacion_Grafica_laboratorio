@@ -2,6 +2,11 @@
 #include <string.h>
 #include <glew.h>
 #include <glfw3.h>
+
+//agregamos #include <stdlib.h> //para usar rand(), RAND_MAX y srand()
+#include <stdlib.h>
+#include <time.h>  //para usar time()
+
 //Dimensiones de la ventana
 const int WIDTH = 800, HEIGHT = 800;
 GLuint VAO, VBO, shader;
@@ -27,62 +32,89 @@ void main()											\n\
 	color = vec4(0.5f, 0.0f, 0.5f, 1.0f);	 			\n\
 }";
 
-
-
 void CrearTriangulo()
 {
 	GLfloat vertices[] = {
+		// LETRA G
+	// ==========================================
+	// Barra Vertical Izquierda (2 triángulos)
+	-0.95f,  0.95f, 0.0f,  -0.85f,  0.95f, 0.0f,  -0.95f,  0.45f, 0.0f,
+	-0.85f,  0.95f, 0.0f,  -0.85f,  0.45f, 0.0f,  -0.95f,  0.45f, 0.0f,
 
-		// RECTÁNGULO
+	// Techo / Barra Superior (2 triángulos)
+	-0.85f,  0.95f, 0.0f,  -0.55f,  0.95f, 0.0f,  -0.85f,  0.85f, 0.0f,
+	-0.55f,  0.95f, 0.0f,  -0.55f,  0.85f, 0.0f,  -0.85f,  0.85f, 0.0f,
 
-		// Triángulo 1
-		-1.0f,  0.3f, 0.0f,   // A
-		 0.0f,  0.3f, 0.0f,   // B
-		-1.0f, -0.3f, 0.0f,   // C
+	// Base / Barra Inferior (2 triángulos)
+	-0.85f,  0.55f, 0.0f,  -0.65f,  0.55f, 0.0f,  -0.85f,  0.45f, 0.0f,
+	-0.65f,  0.55f, 0.0f,  -0.65f,  0.45f, 0.0f,  -0.85f,  0.45f, 0.0f,
 
-		// Triángulo 2
-		 0.0f,  0.3f, 0.0f,   // B
-		 0.0f, -0.3f, 0.0f,   // D
-		-1.0f, -0.3f, 0.0f,   // C
+	// Espuela / Barra Vertical Corta Derecha (2 triángulos)
+	-0.65f,  0.65f, 0.0f,  -0.55f,  0.65f, 0.0f,  -0.65f,  0.45f, 0.0f,
+	-0.55f,  0.65f, 0.0f,  -0.55f,  0.45f, 0.0f,  -0.65f,  0.45f, 0.0f,
+
+	// Centro / Entrada Horizontal (2 triángulos)
+	-0.75f,  0.75f, 0.0f,  -0.45f,  0.75f, 0.0f,  -0.75f,  0.65f, 0.0f,
+	-0.45f,  0.75f, 0.0f,  -0.45f,  0.65f, 0.0f,  -0.75f,  0.65f, 0.0f,
 
 
-		// ROMBO 
+		// LETRA A
+	// ==========================================
+	// Trazo Diagonal Izquierdo (2 triángulos)
+	-0.75f, -0.45f, 0.0f,  -0.70f, -0.45f, 0.0f,  -0.95f, -0.95f, 0.0f,
+	-0.70f, -0.45f, 0.0f,  -0.85f, -0.95f, 0.0f,  -0.95f, -0.95f, 0.0f,
 
-		// Triángulo 1
-		 0.5f,  0.5f, 0.0f,   // A
-		 1.0f,  0.0f, 0.0f,   // B
-		 0.0f,  0.0f, 0.0f,   // D
+	// Trazo Diagonal Derecho (2 triángulos)
+	-0.75f, -0.45f, 0.0f,  -0.70f, -0.45f, 0.0f,  -0.65f, -0.95f, 0.0f,
+	-0.70f, -0.45f, 0.0f,  -0.55f, -0.95f, 0.0f,  -0.65f, -0.95f, 0.0f,
 
-		 // Triángulo 2
-		  1.0f,  0.0f, 0.0f,   // B
-		  0.5f, -0.5f, 0.0f,   // C
-		  0.0f,  0.0f, 0.0f    // D
+	// Barra Horizontal Central (2 triángulos)
+	-0.85f, -0.70f, 0.0f,  -0.65f, -0.70f, 0.0f,  -0.85f, -0.78f, 0.0f,
+	-0.65f, -0.70f, 0.0f,  -0.65f, -0.78f, 0.0f,  -0.85f, -0.78f, 0.0f,
+
+
+		//LETRA E
+	// ==========================================
+	// Barra Vertical Izquierda (2 triángulos)
+	0.55f,  0.95f, 0.0f,   0.65f,  0.95f, 0.0f,   0.55f,  0.45f, 0.0f,
+	0.65f,  0.95f, 0.0f,   0.65f,  0.45f, 0.0f,   0.55f,  0.45f, 0.0f,
+
+	// Barra Superior (2 triángulos)
+	0.65f,  0.95f, 0.0f,   0.95f,  0.95f, 0.0f,   0.65f,  0.85f, 0.0f,
+	0.95f,  0.95f, 0.0f,   0.95f,  0.85f, 0.0f,   0.65f,  0.85f, 0.0f,
+
+	// Barra Central (2 triángulos)
+	0.65f,  0.73f, 0.0f,   0.95f,  0.73f, 0.0f,   0.65f,  0.65f, 0.0f,
+	0.95f,  0.73f, 0.0f,   0.95f,  0.65f, 0.0f,   0.65f,  0.65f, 0.0f,
+
+	// Barra Inferior (2 triángulos)
+	0.65f,  0.55f, 0.0f,   0.95f,  0.55f, 0.0f,   0.65f,  0.45f, 0.0f,
+	0.95f,  0.55f, 0.0f,   0.95f,  0.45f, 0.0f,   0.65f,  0.45f, 0.0f
 	};
 	glGenVertexArrays(1, &VAO); //generar 1 VAO
 	glBindVertexArray(VAO);//asignar VAO
 
 	glGenBuffers(1, &VBO);
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-		glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW); //pasarle los datos al VBO asignando tamano, los datos y en este caso es estático pues no se modificarán los valores
+	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW); //pasarle los datos al VBO asignando tamano, los datos y en este caso es estático pues no se modificarán los valores
 
-		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(GL_FLOAT), (GLvoid*)0);//Stride en caso de haber datos de color por ejemplo, es saltar cierta cantidad de datos
-		glEnableVertexAttribArray(0);
-		//agregar valores a vèrtices y luego declarar un nuevo vertexAttribPointer
-		glBindBuffer(GL_ARRAY_BUFFER, 0);
-		glBindVertexArray(0);
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(GL_FLOAT), (GLvoid*)0);//Stride en caso de haber datos de color por ejemplo, es saltar cierta cantidad de datos
+	glEnableVertexAttribArray(0);
+	//agregar valores a vèrtices y luego declarar un nuevo vertexAttribPointer
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	glBindVertexArray(0);
 
 }
-void AddShader(GLuint theProgram, const char* shaderCode, GLenum shaderType) //Función para agregar los shaders a la tarjeta gráfica
 
-//the Program recibe los datos de theShader
+void AddShader(GLuint theProgram, const char* shaderCode, GLenum shaderType) //Función para agregar los shaders a la tarjeta gráfica//the Program recibe los datos de theShader
 
 {
 	GLuint theShader = glCreateShader(shaderType);//theShader es un shader que se crea de acuerdo al tipo de shader: vertex o fragment
 	const GLchar* theCode[1];
 	theCode[0] = shaderCode;//shaderCode es el texto que se le pasa a theCode
 	GLint codeLength[1];
-	codeLength[0] = strlen(shaderCode);//longitud del texto
-	glShaderSource(theShader,1, theCode, codeLength);//Se le asigna al shader el código
+	codeLength[0] = static_cast<GLint>(strlen(shaderCode));//longitud del texto
+	glShaderSource(theShader, 1, theCode, codeLength);//Se le asigna al shader el código
 	glCompileShader(theShader);//Se comila el shader
 	GLint result = 0;
 	GLchar eLog[1024] = { 0 };
@@ -90,15 +122,15 @@ void AddShader(GLuint theProgram, const char* shaderCode, GLenum shaderType) //F
 	glGetShaderiv(theShader, GL_COMPILE_STATUS, &result);
 	if (!result)
 	{
-		glGetProgramInfoLog(shader, sizeof(eLog), NULL, eLog);
-		printf("EL error al compilar el shader %d es: %s \n",shaderType, eLog);
+		glGetShaderInfoLog(theShader, sizeof(eLog), NULL, eLog);
+		printf("EL error al compilar el shader %d es: %s \n", shaderType, eLog);
 		return;
 	}
 	glAttachShader(theProgram, theShader);//Si no hubo problemas se asigna el shader a theProgram el cual asigna el código a la tarjeta gráfica
 }
 
 void CompileShaders() {
-	shader= glCreateProgram(); //se crea un programa
+	shader = glCreateProgram(); //se crea un programa
 	if (!shader)
 	{
 		printf("Error creando el shader");
@@ -110,7 +142,7 @@ void CompileShaders() {
 	GLint result = 0;
 	GLchar eLog[1024] = { 0 };
 	glLinkProgram(shader);//se linkean los shaders a la tarjeta gráfica
-	 //verificaciones y prevención de errores
+	//verificaciones y prevención de errores
 	glGetProgramiv(shader, GL_LINK_STATUS, &result);
 	if (!result)
 	{
@@ -127,9 +159,10 @@ void CompileShaders() {
 		return;
 	}
 
-
-
 }
+
+/** ACTIVIDADES DEL REPORTE* 1.- Ventana cambia el color de fondo de forma random tomando rango de colores RGB y con una periodicidad de 2 segundos.	  (Verificar que al ejecutar el programa varias veces el orden de los colores si lo vean aleatorio y no siempre los mismos)* 2.- 3 letras iniciales de sus nombres creadas a partir de triángulos, todas las letras son del mismo color.	Los dos ejercicios se muestran de forma simultanea y están en el mismo main*/
+
 int main()
 {
 	//Inicialización de GLFW
@@ -139,6 +172,15 @@ int main()
 		glfwTerminate();
 		return 1;
 	}
+
+	// Inicializar la semilla aleatoria usando el reloj del sistema
+	srand(static_cast<unsigned int>(time(NULL)));
+
+	// Variables para almacenar el color RGB activo
+	float r = 0.0f, g = 0.0f, b = 0.0f;
+
+	// Marca de tiempo para controlar los 2 segundos
+	double tiempoUltimoCambio = 0.0;
 
 	//****  LAS SIGUIENTES 4 LÍNEAS SE COMENTAN EN DADO CASO DE QUE AL USUARIO NO LE FUNCIONE LA VENTANA Y PUEDA CONOCER LA VERSIÓN DE OPENGL QUE TIENE ****/
 
@@ -150,7 +192,7 @@ int main()
 	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
 
 	//CREAR VENTANA
-	GLFWwindow *mainWindow = glfwCreateWindow(WIDTH, HEIGHT, "Primer ventana", NULL, NULL);
+	GLFWwindow* mainWindow = glfwCreateWindow(WIDTH, HEIGHT, "Primer ventana", NULL, NULL);
 
 	if (!mainWindow)
 	{
@@ -180,10 +222,9 @@ int main()
 	//Asignar Viewport
 	glViewport(0, 0, BufferWidth, BufferHeight);
 
- //Llamada a las funciones creadas antes del main
+	//Llamada a las funciones creadas antes del main
 	CrearTriangulo();
 	CompileShaders();
-
 
 	//Loop mientras no se cierra la ventana
 	while (!glfwWindowShouldClose(mainWindow))
@@ -192,52 +233,42 @@ int main()
 		glfwPollEvents();
 
 		//Limpiar la ventana
-		glClearColor(0.0f,0.0f,0.0f,1.0f);
+		//glClearColor(0.0f,0.0f,0.0f,1.0f);
+		//comentamos esta zona ya que esta linea se encarga de poner la pantalla en negro
 
-		//generamos una variable que va a contar el tiempo
-		double tiempo = glfwGetTime();
+		// Generamos la variable que va a estar capturando el tiempo 
+		double tiempoActual = glfwGetTime();
 
-		/* ACTIVIDAD 1
-		Cambiar el color de fondo de la pantalla entre rojo, verde y azul de forma cíclica 
-		y solamente mostrando esos 3 colores con un periodo de lapso adecuado para el ojo humano
-		
-		generamos una variable a la cual llamaremos "color" esta será un auxiliar que con ayuda de if's indicará que color hay que mostrar
-		A la variable color le asignaremos una operacion la cual funciona de la siguiente manera
-		static_cast <int> lo que hace es transformar un tipo de variable y para este caso capturamos int ya que estaremos contando 
-		numeros enteros, lo que hay dentro del parentesis es la variable de la cual vamos a hacer la transformacion ya que capturaremos numeros enteros y usando el modulo
-		hacemos la división
-		el número que va después del módulo es determinado por el numero de colores/tonalidades que queremos mostrar en pantalla
-		*/
-		int color = static_cast<int>(tiempo / 6) % 4;
+		// a partir de aqui generamos un if para poder determinar si ya pasaron los 2 segundos 
+		//
+		if (tiempoActual - tiempoUltimoCambio >= 2.0)
+		{
+			// Generar nuevos valores flotantes entre 0.0f y 1.0f
+			r = static_cast<float>(rand()) / static_cast<float>(RAND_MAX);
+			g = static_cast<float>(rand()) / static_cast<float>(RAND_MAX);
+			b = static_cast<float>(rand()) / static_cast<float>(RAND_MAX);
 
-		if (color == 0)
-		{
-			glClearColor(1.0f, 0.0f, 0.0f, 1.0f); // Rojo
+			// Actualizamos el reloj para contar los próximos 2 segundos
+			tiempoUltimoCambio = tiempoActual;
 		}
-		else if (color == 1)
-		{
-			glClearColor(0.0f, 1.0f, 0.0f, 1.0f); // Verde
-		}
-		else if (color == 2)
-		{
-			glClearColor(0.0f, 0.0f, 1.0f, 1.0f); // Azul
-		}
-		
+
+		// Pintar el fondo con el color generado
+		glClearColor(r, g, b, 1.0f);
+
 		glClear(GL_COLOR_BUFFER_BIT);
 
 		glUseProgram(shader);
 
 		glBindVertexArray(VAO);
-		glDrawArrays(GL_TRIANGLES,0,12);
+		glDrawArrays(GL_TRIANGLES, 0, 72);
 		glBindVertexArray(0);
 
 		glUseProgram(0);
 
 		glfwSwapBuffers(mainWindow);
-		 
+
 		//NO ESCRIBIR NINGUNA LÍNEA DESPUÉS DE glfwSwapBuffers(mainWindow); 
 	}
-
 
 	return 0;
 }
