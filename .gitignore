@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+!Practica 2/Release/
+!Practica 2/Release/Project2.exe
+!Practica 2/Release/Project2.pdb
